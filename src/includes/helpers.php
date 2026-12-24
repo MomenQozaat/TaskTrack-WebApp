@@ -3,6 +3,32 @@
 // Shared helpers: output escaping and CSRF protection.
 // Include this file at the top of every page, before any HTML output.
 
+// Show a friendly error page instead of a PHP fatal error.
+// Details go to the server log only, never to the browser.
+set_exception_handler(function (Throwable $exception) {
+    error_log('Unhandled ' . get_class($exception) . ': ' . $exception->getMessage());
+
+    // PDOException is also a RuntimeException: treat both as "database unavailable"
+    $isDatabaseError = $exception instanceof RuntimeException;
+
+    if (!headers_sent()) {
+        http_response_code($isDatabaseError ? 503 : 500);
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+
+    $message = $isDatabaseError
+        ? 'The database is not available right now. Please try again in a moment.'
+        : 'Something went wrong. Please try again.';
+
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+        . '<title>TaskTrack - Error</title>'
+        . '<link rel="stylesheet" href="assets/css/style.css"></head>'
+        . '<body><main class="main-content"><section class="form-container">'
+        . '<h1>Service unavailable</h1><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>'
+        . '<p><a class="btn" href="index.php">Try again</a></p>'
+        . '</section></main></body></html>';
+});
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start([
         'cookie_httponly' => true,   // JavaScript cannot read the session cookie
