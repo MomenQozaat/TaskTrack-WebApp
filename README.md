@@ -281,6 +281,14 @@ All screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
 |---|---|
 | ![Search](docs/screenshots/6-search.png) | ![Health endpoint](docs/screenshots/7-health-check.png) |
 
+| GitHub Actions (CI) | Pull Request |
+|---|---|
+| ![GitHub Actions](docs/screenshots/9-github-actions.png) | ![Pull Request](docs/screenshots/10-pull-request.png) |
+
+| Commit history |
+|---|
+| ![Commit history](docs/screenshots/8-github-commits.png) |
+
 ## Attribution
 
 This project was written from scratch by **Momen Qozaat** (GitHub:
