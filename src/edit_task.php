@@ -48,7 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = $_POST['status'] ?? '';
     $dueDate = $_POST['due_date'] ?? '';
 
-    if ($title === '' || strlen($title) > 150) {
+    // mb_strlen counts characters, so Arabic titles are measured correctly
+    if (!mb_check_encoding($title, 'UTF-8') || !mb_check_encoding($description, 'UTF-8')) {
+        $error = 'Text must be valid UTF-8.';
+    } elseif ($title === '' || mb_strlen($title, 'UTF-8') > 150) {
         $error = 'Title is required and must not exceed 150 characters.';
     } elseif (!in_array($priority, ['Low', 'Medium', 'High'], true)) {
         $error = 'Invalid priority selected.';

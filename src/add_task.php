@@ -26,8 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = $_POST['status'] ?? 'Pending';
     $dueDate = $_POST['due_date'] ?? '';
 
-    // Validate title
-    if ($title === '' || strlen($title) > 150) {
+    // Validate title (mb_strlen counts characters, so Arabic titles are measured correctly)
+    if (!mb_check_encoding($title, 'UTF-8') || !mb_check_encoding($description, 'UTF-8')) {
+        $error = 'Text must be valid UTF-8.';
+    }
+
+    elseif ($title === '' || mb_strlen($title, 'UTF-8') > 150) {
         $error = 'Title is required and must not exceed 150 characters.';
     }
 
