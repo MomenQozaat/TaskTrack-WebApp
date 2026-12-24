@@ -5,4 +5,8 @@ docs/
 *.md
 .gitignore
 .dockerignore
-docker-compose.yml      
+docker-compose.yml
+
+# Never bake secrets into the image
+.env
+.env.*
