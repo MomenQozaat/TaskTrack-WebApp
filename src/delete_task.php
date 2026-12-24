@@ -1,11 +1,15 @@
 <?php
 
+require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
     exit;
 }
+
+// Reject forged requests from other sites
+csrf_verify();
 
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 

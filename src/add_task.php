@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/database.php';
 
 $database = new Database();
@@ -14,6 +15,9 @@ $status = 'Pending';
 $dueDate = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Reject forged requests from other sites
+    csrf_verify();
 
     // Get form values
     $title = trim($_POST['title'] ?? '');
@@ -77,11 +81,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         }
     }
-}
-
-function e($value)
-{
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
 ?>
@@ -150,6 +149,8 @@ function e($value)
             <?php endif; ?>
 
             <form method="POST" action="add_task.php">
+
+                <?= csrf_field() ?>
 
                 <div class="form-group">
 

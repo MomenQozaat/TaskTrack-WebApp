@@ -1,20 +1,19 @@
 <?php
 
+require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/database.php';
 
 $database = new Database();
 $db = $database->connect();
-
-function e($value)
-{
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-}
 
 $error = '';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Reject forged requests from other sites
+    csrf_verify();
+
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 }
 
@@ -166,6 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <form method="POST" action="edit_task.php">
 
+                <?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= e($id) ?>">
 
                 <div class="form-group">
