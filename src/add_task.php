@@ -1,6 +1,6 @@
-
 <?php
 
+require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/database.php';
 
 $database = new Database();
@@ -16,6 +16,9 @@ $dueDate = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Reject forged requests from other sites
+    csrf_verify();
+
     // Get form values
     $title = trim($_POST['title'] ?? '');
     $description = trim($_POST['description'] ?? '');
@@ -23,8 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = $_POST['status'] ?? 'Pending';
     $dueDate = $_POST['due_date'] ?? '';
 
-    // Validate title
-    if ($title === '' || strlen($title) > 150) {
+    // Validate title (mb_strlen counts characters, so Arabic titles are measured correctly)
+    if (!mb_check_encoding($title, 'UTF-8') || !mb_check_encoding($description, 'UTF-8')) {
+        $error = 'Text must be valid UTF-8.';
+    }
+
+    elseif ($title === '' || mb_strlen($title, 'UTF-8') > 150) {
         $error = 'Title is required and must not exceed 150 characters.';
     }
 
@@ -78,11 +85,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         }
     }
-}
-
-function e($value)
-{
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
 ?>
@@ -151,6 +153,8 @@ function e($value)
             <?php endif; ?>
 
             <form method="POST" action="add_task.php">
+
+                <?= csrf_field() ?>
 
                 <div class="form-group">
 

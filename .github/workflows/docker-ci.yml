@@ -1,0 +1,36 @@
+name: Docker CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Create .env from the example file
+        run: cp .env.example .env
+
+      - name: Build the Docker image
+        run: docker compose build
+
+      - name: Start the containers and wait until healthy
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Run smoke tests
+        run: bash scripts/smoke-test.sh http://localhost:8080
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop and clean up
+        if: always()
+        run: docker compose down -v

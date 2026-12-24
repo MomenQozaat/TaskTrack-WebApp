@@ -2,20 +2,37 @@
 
 class Database
 {
-    private $host = "db";
-    private $database_name = "tasktrack_db";
-    private $username = "root";
-    private $password = "rootpassword";
+    private $host;
+    private $port;
+    private $database_name;
+    private $username;
+    private $password;
 
     public $connection;
+
+    public function __construct()
+    {
+        // Connection settings come from environment variables (.env via docker-compose)
+        $this->host = getenv('DB_HOST') ?: 'db';
+        $this->port = getenv('DB_PORT') ?: '3306';
+        $this->database_name = getenv('DB_NAME') ?: '';
+        $this->username = getenv('DB_USER') ?: '';
+        $this->password = getenv('DB_PASSWORD') ?: '';
+    }
 
     public function connect()
     {
         $this->connection = null;
 
+        if ($this->database_name === '' || $this->username === '') {
+            error_log('Database configuration missing: set DB_NAME, DB_USER and DB_PASSWORD.');
+            throw new RuntimeException('Database is not configured.');
+        }
+
         try {
             $this->connection = new PDO(
                 "mysql:host=" . $this->host .
+                ";port=" . $this->port .
                 ";dbname=" . $this->database_name .
                 ";charset=utf8mb4",
                 $this->username,
@@ -39,4 +56,4 @@ class Database
 
         return $this->connection;
     }
-}   
+}

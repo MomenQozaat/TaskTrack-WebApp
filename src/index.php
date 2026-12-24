@@ -1,15 +1,10 @@
 <?php
 
+require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config/database.php';
 
 $database = new Database();
 $db = $database->connect();
-
-// Escape output to prevent HTML injection
-function e($value)
-{
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-}
 
 // Read search and filter values
 $search = trim($_GET['search'] ?? '');
@@ -244,6 +239,7 @@ $completedTasks = $db->query(
                                                 <form method="POST" action="delete_task.php"
                                                     onsubmit="return confirm('Are you sure you want to delete this task?');">
 
+                                                    <?= csrf_field() ?>
                                                     <input type="hidden" name="id" value="<?= e($task['id']) ?>">
 
                                                     <button type="submit" class="btn btn-danger">
