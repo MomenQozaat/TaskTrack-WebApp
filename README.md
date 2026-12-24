@@ -6,7 +6,7 @@ TaskTrack is a task management web app built with PHP and MySQL. It runs fully i
 Docker. You can create, edit, delete, search and filter tasks, and the dashboard
 shows how many tasks are pending, in progress and completed.
 
-![Dashboard](docs/screenshots/03-dashboard.png)
+![Dashboard](docs/screenshots/3-home-page.png)
 
 ---
 
@@ -271,15 +271,15 @@ All screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
 
 | Docker build | Containers running |
 |---|---|
-| ![Docker build](docs/screenshots/01-docker-build.png) | ![Containers running](docs/screenshots/02-containers-running.png) |
+| ![Docker build](docs/screenshots/1-docker-build.png) | ![Containers running](docs/screenshots/2-containers-running.png) |
 
-| Add task | Search and filter |
+| Add task | Edit task |
 |---|---|
-| ![Add task](docs/screenshots/04-add-task.png) | ![Search and filter](docs/screenshots/06-search-filter.png) |
+| ![Add task](docs/screenshots/4-add-task.png) | ![Edit task](docs/screenshots/5-edit-task.png) |
 
-| Health endpoint | GitHub Actions |
+| Search | Health endpoint |
 |---|---|
-| ![Health endpoint](docs/screenshots/07-health-endpoint.png) | ![GitHub Actions](docs/screenshots/09-github-actions.png) |
+| ![Search](docs/screenshots/6-search.png) | ![Health endpoint](docs/screenshots/7-health-check.png) |
 
 ## Attribution
 
