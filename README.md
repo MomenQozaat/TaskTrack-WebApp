@@ -291,9 +291,12 @@ All screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
 
 ## Attribution
 
-This project was written from scratch by **Momen Qozaat** (GitHub:
+The original TaskTrack application (the PHP pages, database schema and design)
+was created by **Momen Qozaat** (GitHub:
 [MomenQozaat](https://github.com/MomenQozaat)) for the OS Lab Assignment #2
 (Docker & GitHub). It is not based on any existing open-source project.
+
+Claude Code was used to help with the Docker setup, CI, documentation and code fixes.
 
 It uses these official Docker images:
 [`php`](https://hub.docker.com/_/php) and [`mysql`](https://hub.docker.com/_/mysql).
